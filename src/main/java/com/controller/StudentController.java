@@ -1,98 +1,76 @@
+
 package com.controller;
 
+import java.util.Scanner;
 
-	import java.util.Scanner;
-//insert
+import com.pojo.Student;
+import com.service.service;
 
-	import com.pojo.Student;
-	import com.service.service;
+public class StudentController {
 
-	public class StudentController {
+    Scanner sc = new Scanner(System.in);
+    service ss = new service();
 
-////		"/register"
-//		public void insertData() throws Exception {
-//
-//			Scanner sc = new Scanner(System.in);
-//			System.out.println("Enter ur ID");
-//			int id = sc.nextInt();
-//			sc.nextLine();
-//			System.out.println("Enter ur name");
-//			String name = sc.nextLine();
-//
-//			System.out.println("Enter ur city");
-//			String city = sc.nextLine();
-//
-//			Student std = new Student(id, name, city);
-//
-//			service ss = new service();
-//			ss.insertData(std);
-//			System.out.println(std);
-//			
-//			sc.close();
-//
-//		}
-//
-//		public static void main(String[] args) throws Exception {
-//			StudentController sc = new StudentController();
-//			sc.insertData();
-//		}
-//		
-//
-//	}
-//
-//
-////update
-	
-//
-//		    public void updateData() throws Exception {
-//
-//		        Scanner sc = new Scanner(System.in);
-//
-//		        System.out.println("Enter your ID:");
-//		        int id = sc.nextInt();
-//		        sc.nextLine();
-//
-//		        System.out.println("Enter your name:");
-//		        String name = sc.nextLine();
-//
-//		        System.out.println("Enter your city:");
-//		        String city = sc.nextLine();
-//
-//		        Student std = new Student(id, name, city);
-//
-//		        service ss = new service();
-//		        ss.updateData(std);
-//
-//		        System.out.println(std);
-//		    }
-//
-//		    public static void main(String[] args) throws Exception {
-//
-//		        StudentController sc = new StudentController();
-//		        sc.updateData();
-//
-//		    }
-//		}
-		//delete
-		
-		
+    // Insert
+    public void insertData() throws Exception {
 
-		    public void deleteData() throws Exception {
+        System.out.println("Enter your ID:");
+        int id = sc.nextInt();
+        sc.nextLine();
 
-		        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter your name:");
+        String name = sc.nextLine();
 
-		        System.out.println("Enter your ID:");
-		        int id = sc.nextInt();
+        System.out.println("Enter your city:");
+        String city = sc.nextLine();
 
-		        service ss = new service();
-		        ss.deleteData(id);
+        Student std = new Student(id, name, city);
 
-		    }
+        ss.insertData(std);
 
-		    public static void main(String[] args) throws Exception {
+        System.out.println("Student inserted successfully");
+        System.out.println(std);
+    }
 
-		        StudentController sc = new StudentController();
-		        sc.deleteData();
+    // Update
+    public void updateData() throws Exception {
 
-		    }
-		}
+        System.out.println("Enter your ID:");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        System.out.println("Enter your name:");
+        String name = sc.nextLine();
+
+        System.out.println("Enter your city:");
+        String city = sc.nextLine();
+
+        Student std = new Student(id, name, city);
+
+        ss.updateData(std);
+
+        System.out.println("Student updated successfully");
+        System.out.println(std);
+    }
+
+    // Delete
+    public void deleteData() throws Exception {
+
+        System.out.println("Enter your ID:");
+        int id = sc.nextInt();
+
+        sc.close();
+
+        ss.deleteData(id);
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        StudentController sc = new StudentController();
+
+        // Call the operation you want to perform
+        sc.insertData();
+        sc.updateData();
+        sc.deleteData();
+    }
+}
